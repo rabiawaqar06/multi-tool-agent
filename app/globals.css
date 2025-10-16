@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+:root {
+  /* Cozy Study Café Colors */
+  --cream: #FFF8E7;
+  --latte: #C9A66B;
+  --sage: #A8C69F;
+  --terracotta: #E07A5F;
+  --peach: #FFD6BA;
+  --rose: #D8A7B1;
+  --amber: #F4A261;
+  --warm-brown: #8B6F47;
+  --text-dark: #4A3F35;
+  
+  --background: var(--cream);
+  --foreground: var(--text-dark);
+  
+  /* Font Variables */
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-handwritten: var(--font-caveat), cursive;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(200, 166, 107, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(168, 198, 159, 0.03) 0%, transparent 50%);
+}
+
+/* Paper texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.03;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.4'/%3E%3C/svg%3E");
+  z-index: 1;
+}
+
+/* Handwritten accent class */
+.font-handwritten {
+  font-family: var(--font-handwritten);
+}
+
+/* Sticky note effect */
+.sticky-note {
+  background: linear-gradient(135deg, var(--peach) 0%, #FFE4CC 100%);
+  box-shadow: 
+    0 1px 3px rgba(139, 111, 71, 0.12),
+    0 1px 2px rgba(139, 111, 71, 0.08);
+  position: relative;
+}
+
+.sticky-note::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 20px 20px 0;
+  border-color: transparent #F4E5D3 transparent transparent;
+}
+
+/* Coffee stain watercolor effect */
+.coffee-stain {
+  position: relative;
+  overflow: hidden;
+}
+
+.coffee-stain::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  right: -10px;
+  width: 80px;
+  height: 80px;
+  background: radial-gradient(circle, rgba(201, 166, 107, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Bouncy button animation */
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.bounce-on-hover:hover {
+  animation: bounce 0.5s ease infinite;
+}
+
+/* Steam animation for coffee */
+@keyframes steam {
+  0% { transform: translateY(0) scale(1); opacity: 0.6; }
+  50% { transform: translateY(-10px) scale(1.1); opacity: 0.4; }
+  100% { transform: translateY(-20px) scale(1.2); opacity: 0; }
+}
+
+.steam {
+  animation: steam 2s ease-in-out infinite;
+}
+
+/* Gentle sway for plants */
+@keyframes sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+.sway {
+  animation: sway 3s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--latte);
+  border-radius: 6px;
+  border: 3px solid var(--cream);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--warm-brown);
+}
